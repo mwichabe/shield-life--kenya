@@ -1,0 +1,201 @@
+.section {
+  padding: 120px 24px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #080f1e 0%, #0d2b4e 50%, #081a30 100%);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.blob1 {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 134, 10, 0.15), transparent 70%);
+  top: -200px; right: -100px;
+  filter: blur(60px);
+  animation: float 18s ease-in-out infinite;
+}
+
+.blob2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(10, 107, 63, 0.1), transparent 70%);
+  bottom: -100px; left: 10%;
+  filter: blur(60px);
+  animation: float 22s ease-in-out infinite reverse;
+}
+
+.gridLines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.container { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 80px;
+  align-items: center;
+}
+
+.content { display: flex; flex-direction: column; gap: 28px; }
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  color: white;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.title em { color: var(--accent-gold); font-weight: 700; font-style: italic; }
+
+.text {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.75;
+  max-width: 520px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.waBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: white;
+  padding: 15px 32px;
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition);
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.35);
+  letter-spacing: 0.01em;
+}
+.waBtn:hover {
+  background: #1ebe5d;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(37, 211, 102, 0.5);
+}
+
+.callBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.85);
+  padding: 15px 28px;
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  transition: all var(--transition);
+  backdrop-filter: blur(8px);
+}
+.callBtn:hover {
+  background: rgba(255,255,255,0.18);
+  color: white;
+  border-color: rgba(255,255,255,0.3);
+  transform: translateY(-2px);
+}
+
+/* Decorative card */
+.decorCard {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  min-width: 280px;
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+.dcTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.dcIcon { font-size: 2rem; }
+
+.dcName {
+  font-weight: 600;
+  color: white;
+  font-size: 0.95rem;
+  margin-bottom: 3px;
+}
+.dcStatus {
+  font-size: 0.75rem;
+  color: #25D366;
+  font-weight: 600;
+}
+
+.dcList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.dcRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.green {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.dcFooter {
+  font-size: 0.78rem;
+  color: var(--accent-gold);
+  font-weight: 600;
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 900px) {
+  .inner { grid-template-columns: 1fr; gap: 48px; }
+  .decorCard { max-width: 360px; }
+}
+
+@media (max-width: 640px) {
+  .section { padding: 80px 16px; }
+  .actions { flex-direction: column; }
+  .waBtn, .callBtn { width: 100%; justify-content: center; }
+}
